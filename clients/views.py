@@ -23,8 +23,10 @@ class ClientUpdateView(UpdateView):
     model = NewsletterRecipient
     template_name = 'clients/client_form.html'
     form_class = ClientForm
-    context_object_name = 'clients'
-    success_url = reverse_lazy('clients:client_detail')
+    context_object_name = 'client'
+
+    def get_success_url(self):
+        return reverse_lazy('clients:detail_client', kwargs={'pk': self.object.pk})
 
 
 class ClientDetailView(DetailView):
