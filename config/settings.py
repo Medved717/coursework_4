@@ -23,6 +23,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'clients',
     'users',
+    'messages'
 ]
 
 MIDDLEWARE = [

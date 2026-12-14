@@ -1,7 +1,7 @@
-from django.views.generic import ListView, DetailView, TemplateView, UpdateView, CreateView, DeleteView
+from django.views.generic import ListView, DetailView, UpdateView, CreateView, DeleteView
 from django.urls import reverse_lazy
 
-from clients.forms import ClientForm
+from messages.forms import MessageForm
 from clients.models import NewsletterRecipient
 
 
