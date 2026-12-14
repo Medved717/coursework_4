@@ -13,6 +13,12 @@ class ClientCreateView(CreateView):
     success_url = reverse_lazy('clients:client_list')
 
 
+class ClientListView(ListView):
+    model = NewsletterRecipient
+    template_name = 'clients/clients_list.html'
+    context_object_name = 'clients'
+
+
 class ClientUpdateView(UpdateView):
     model = NewsletterRecipient
     template_name = 'clients/client_form.html'
