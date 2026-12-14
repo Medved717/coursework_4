@@ -1,0 +1,24 @@
+{% extends 'clients/base.html' %}
+{% block title %}Удаление сообщения{% endblock %}
+{% include 'clients/headers.html' %}
+{% block content %}
+
+<div class="container">
+
+    <div class="row justify-content-center">
+        <div class="col-6">
+            <div class="card">
+                <div class="card-body">
+                    <h1 class="mb-4">Удаление клиента</h1>
+                    <p>Вы действительно хотите удалить "{{message.topic_letter}}"?</p>
+                    <form method="post">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger">Удалить</button>
+                        <a href="{% url 'messages_clients:list_messages' %}" class="btn btn-primary">Отменить</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -3,6 +3,7 @@
         <h5 class="my-0 mr-md-auto font-weight-normal">Навигация по сайту</h5>
         <nav class="ms-5">
             <a class="p-2 btn btn-outline-primary" href="{% url 'clients:create_client' %}">Создать клиента</a>
+            <a class="p-2 btn btn-outline-primary" href="{% url 'messages_clients:create_message' %}">Создать сообщение</a>
                 {% csrf_token %}
                 <button type='submit' class="p-2 btn btn-outline-primary">Выход</button>
             </form>

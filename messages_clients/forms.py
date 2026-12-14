@@ -1,6 +1,6 @@
 from django import forms
 
-from messages.models import Message
+from messages_clients.models import Message
 
 
 class MessageForm(forms.ModelForm):
