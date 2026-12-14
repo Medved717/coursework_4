@@ -3,17 +3,17 @@
 {% block content %}
 
 <div class="pricing-header px-3 py-3 pt-md-5 pb-md-4 mx-auto text-center">
-    <h1 class="display-4">?????????????</h1>
-    <p class="lead">???????????????????????????????????</p>
+    <h1 class="display-4">Продвижение рекламы продукта</h1>
+    <p class="lead">Рассылки с рекламой нашего продукта позволяют нам продвигать товар с большим успехом.</p>
 </div>
 <form class="row" method="post" enctype="multipart/form-data">
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-6">
                 {% if client.pk %}
-                <h1>Редактирование продукта:</h1>
+                <h1>Редактирование клиента:</h1>
                 {% else %}
-                <h1>Создание продукта:</h1>
+                <h1>Создание клиента:</h1>
                 {% endif %}
                 <div class="card">
                     <div class="card-body">
@@ -22,7 +22,7 @@
                     </div>
                     <div class="card">
                         <button type="submit" class="btn btn-lg btn-block btn-outline-primary">Сохранить</button>
-                        <a href="#" class="btn btn-lg btn-outline-primary">Назад</a>
+                        <a href="{% url 'clients:list_clients' %}" class="btn btn-lg btn-outline-primary">Назад</a>
                     </div>
                 </div>
             </div>
