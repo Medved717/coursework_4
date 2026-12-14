@@ -10,7 +10,7 @@ class ClientCreateView(CreateView):
     template_name = 'clients/client_form.html'
     form_class = ClientForm
     context_object_name = 'clients'
-    success_url = reverse_lazy('clients:client_list')
+    success_url = reverse_lazy('clients:list_clients')
 
 
 class ClientListView(ListView):
