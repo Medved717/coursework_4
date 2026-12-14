@@ -30,11 +30,11 @@ class ClientUpdateView(UpdateView):
 class ClientDetailView(DetailView):
     model = NewsletterRecipient
     template_name = 'clients/client_detail.html'
-    context_object_name = 'clients'
+    context_object_name = 'client'
 
 
 class ClientDeleteView(DeleteView):
     model = NewsletterRecipient
     template_name = 'clients/client_delete.html'
-    context_object_name = 'clients'
-    success_url = reverse_lazy('clients:client_list')
+    context_object_name = 'client'
+    success_url = reverse_lazy('clients:list_clients')
