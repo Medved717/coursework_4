@@ -1,3 +1,42 @@
-from django.shortcuts import render
+from django.views.generic import ListView, DetailView, UpdateView, CreateView, DeleteView
+from django.urls import reverse_lazy
 
-# Create your views here.
+from mailings.forms import MailingForm
+from mailings.models import Mailing
+
+
+class MailingsCreateView(CreateView):
+    model = Mailing
+    template_name = 'mailings/form_mailing.html'
+    form_class = MailingForm
+    context_object_name = 'mailing'
+    success_url = reverse_lazy('mailings:list_mailings')
+
+
+class MailingsListView(ListView):
+    model = Mailing
+    template_name = 'mailings/list_mailings.html'
+    context_object_name = 'mailings'
+
+
+class MailingsUpdateView(UpdateView):
+    model = Mailing
+    template_name = 'mailings/form_mailing.html'
+    form_class = MailingForm
+    context_object_name = 'mailing'
+
+    def get_success_url(self):
+        return reverse_lazy('mailings:detail_mailing', kwargs={'pk': self.object.pk})
+
+
+class MailingsDetailView(DetailView):
+    model = Mailing
+    template_name = 'mailings/detail_mailing.html'
+    context_object_name = 'mailing'
+
+
+class MailingsDeleteView(DeleteView):
+    model = Mailing
+    template_name = 'mailings/delete_mailing.html'
+    context_object_name = 'mailing'
+    success_url = reverse_lazy('mailings:list_mailings')
