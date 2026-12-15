@@ -1,0 +1,36 @@
+{% extends 'clients/base.html' %}
+{% block title %}Список сообщений рассылок{% endblock %}
+{% block content %}
+<div class="pricing-header px-3 py-3 pt-md-5 pb-md-4 mx-auto text-center">
+    <h1 class="display-4">Продвижение рекламы продукта</h1>
+    <p class="lead">Рассылки с рекламой нашего продукта позволяют нам продвигать товар с большим успехом.</p>
+</div>
+<div class="container">
+    <div class="row text-center">
+        {% for mailing in mailings %}
+        <div class="col-3">
+            <div class="card mb-4 box-shadow">
+                <div class="card-header">
+                    <h4 class="my-0 font-weight-normal">{{mailing.topic_letter}}</h4>
+                </div>
+                <div class="card-body">
+                    <h1 class="card-title pricing-card-title">{{mailing.status}}</h1>
+                    <ul class="list-unstyled mt-3 mb-4 text-start m-3">
+                        <li>- {{mailing.message.topic_letter | truncatechars:12}}</li>
+                        <li>- {{mailing.start_time | date: "d.m.Y H:i"}}</li>
+                        <li>- {{mailing.end_time | date: "d.m.Y H:i"}}</li>
+                        {% for recipient in mailing.recipients.all %}
+                        <li>- {{recipient}}</li>
+                        {% empty %}
+                        <li>- Получателей нет</li>
+                        {% endfor %}
+                    </ul>
+                    <button type="button" class="btn btn-lg btn-block btn-outline-primary">Направить рассылку</button>
+                    <a href="{% url 'mailings:detail_mailing' mailing.pk %}" class="btn btn-lg btn-outline-primary">Подробнее</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
