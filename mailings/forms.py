@@ -1,5 +1,5 @@
 from django import forms
-
+from django.core.exceptions import ValidationError
 from mailings.models import Mailing
 
 
@@ -41,3 +41,12 @@ class MailingForm(forms.ModelForm):
                 'placeholder': 'Выберите сообщение.'
             }
         )
+
+    def clean(self):
+        cleaned_data = super().clean()
+        if cleaned_data.get('start_time') and cleaned_data.get('end_time'):
+            start_time = cleaned_data.get('start_time')
+            end_time = cleaned_data.get('end_time')
+            if start_time >= end_time:
+                raise ValidationError('Дата начала рассылки не может быть позже даты окончания рассылки.')
+        return cleaned_data
