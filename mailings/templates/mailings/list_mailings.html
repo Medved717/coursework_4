@@ -14,11 +14,11 @@
                     <h4 class="my-0 font-weight-normal">{{mailing.topic_letter}}</h4>
                 </div>
                 <div class="card-body">
-                    <h1 class="card-title pricing-card-title">{{mailing.status}}</h1>
+                    <h1 class="card-title pricing-card-title">{{mailing.get_status_display }}</h1>
                     <ul class="list-unstyled mt-3 mb-4 text-start m-3">
                         <li>- {{mailing.message.topic_letter | truncatechars:12}}</li>
-                        <li>- {{mailing.start_time | date: "d.m.Y H:i"}}</li>
-                        <li>- {{mailing.end_time | date: "d.m.Y H:i"}}</li>
+                        <li>- {{mailing.start_time | date:"d.m.Y H:i"}}</li>
+                        <li>- {{mailing.end_time | date:"d.m.Y H:i"}}</li>
                         {% for recipient in mailing.recipients.all %}
                         <li>- {{recipient}}</li>
                         {% empty %}

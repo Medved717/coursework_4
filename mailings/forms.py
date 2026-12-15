@@ -10,20 +10,23 @@ class MailingForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields['start_time'].widget = forms.DateTimeInput(format='%Y-%m-%dT%H:%M')
-        self.fields['end_time'].widget = forms.DateTimeInput(format='%Y-%m-%dT%H:%M')
 
-
-        self.fields['start_time'].widget.attrs.update(
-            {
+        self.fields['start_time'].widget = forms.DateTimeInput(
+            format='%Y-%m-%dT%H:%M',
+            attrs={
                 'class': 'form-control',
                 'placeholder': 'Введите дату и время начала рассылки',
-                'type': 'datetime-local'}
+                'type': 'datetime-local',
+            }
         )
-        self.fields['end_time'].widget.attrs.update(
-            {'class': 'form-control',
-            'placeholder': 'Введите конечные дату и время рассылки',
-             'type': 'datetime-local'}
+
+        self.fields['end_time'].widget = forms.DateTimeInput(
+            format='%Y-%m-%dT%H:%M',
+            attrs={
+                'class': 'form-control',
+                'placeholder': 'Введите дату и время начала рассылки',
+                'type': 'datetime-local',
+            }
         )
         self.fields['recipients'].widget.attrs.update(
             {

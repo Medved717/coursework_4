@@ -19,7 +19,8 @@ class Mailing(models.Model):
 
     start_time = models.DateTimeField(verbose_name='Начало рассылки')
     end_time = models.DateTimeField(verbose_name='Конец рассылки')
-    status = models.CharField(max_length=11, verbose_name='Статус рассылки', default=STATUS_CREATED)
+    status = models.CharField(max_length=11, verbose_name='Статус рассылки', default=STATUS_CREATED,
+                              choices=STATUS_CHOICES)
     message = models.ForeignKey(Message, on_delete=models.SET_NULL, null=True, related_name='mailings_message')
     recipients = models.ManyToManyField(NewsletterRecipient, related_name='mailings_recipients')
 
