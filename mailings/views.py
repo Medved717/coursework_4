@@ -2,7 +2,6 @@ from .services import ServiceMailing
 
 from django.views.generic import ListView, DetailView, UpdateView, CreateView, DeleteView
 from django.urls import reverse_lazy
-from django.utils import timezone
 from mailings.forms import MailingForm
 from mailings.models import Mailing
 
