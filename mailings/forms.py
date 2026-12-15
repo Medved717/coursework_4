@@ -3,7 +3,7 @@ from django import forms
 from mailings.models import Mailing
 
 
-class MessageForm(forms.ModelForm):
+class MailingForm(forms.ModelForm):
     class Meta:
         model = Mailing
         fields = ['start_time', 'end_time', 'message', 'recipients']
