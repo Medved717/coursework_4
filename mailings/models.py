@@ -1,3 +1,34 @@
 from django.db import models
 
-# Create your models here.
+from clients.models import NewsletterRecipient
+from messages_clients.models import Message
+
+
+class Mailing(models.Model):
+
+    STATUS_CREATED = 'S_CREATED'
+    STATUS_RUNNING = 'S_RUNNING'
+    STATUS_COMPLETED = 'S_COMPLETED'
+
+    STATUS_CHOICES = [
+        (STATUS_CREATED, 'Создана'),
+        (STATUS_RUNNING, 'Запущена'),
+        (STATUS_COMPLETED, 'Завершена'),
+    ]
+
+
+    start_time = models.DateTimeField(verbose_name='Начало рассылки')
+    end_time = models.DateTimeField(verbose_name='Конец рассылки')
+    status = models.CharField(max_length=11, verbose_name='Статус рассылки')
+    message = models.ForeignKey(Message, on_delete=models.SET_NULL, null=True)
+    recipients = models.ForeignKey(NewsletterRecipient, on_delete=models.SET_NULL, null=True)
+
+
+    def __str__(self):
+        return (f'Рассылка со статусом - {self.status}, начало рассылки {self.start_time}, '
+                f'конец рассылки {self.end_time}')
+
+    class Meta:
+        verbose_name = 'Рассылка'
+        verbose_name_plural = 'Рассылки'
+        ordering = ('message', 'start_time',)
