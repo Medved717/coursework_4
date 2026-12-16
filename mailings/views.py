@@ -1,10 +1,11 @@
 from .services import ServiceMailing
-
 from django.views.generic import ListView, DetailView, UpdateView, CreateView, DeleteView
 from django.urls import reverse_lazy
 from mailings.forms import MailingForm
 from mailings.models import Mailing
-
+from django import views
+from django.contrib import messages
+from django.shortcuts import get_object_or_404, redirect
 
 class MailingsCreateView(CreateView):
     model = Mailing
@@ -55,3 +56,19 @@ class MailingsDeleteView(DeleteView):
     template_name = 'mailings/delete_mailing.html'
     context_object_name = 'mailing'
     success_url = reverse_lazy('mailings:list_mailings')
+
+
+class SendMailingsView(views.View):
+    def post(self, request, pk):
+        mailing = get_object_or_404(Mailing, pk=pk)
+
+        success, error, message = ServiceMailing.send_mailing(mailing)
+
+        for err in error:
+            messages.error(request, err)
+
+        if success:
+            messages.success(request, message)
+        else:
+            messages.error(request, message)
+        return redirect('mailings:detail_mailing', pk=mailing.pk)

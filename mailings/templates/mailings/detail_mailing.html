@@ -16,13 +16,24 @@
                     </div>
                     <ul class="list-unstyled mt-3 mb-4 text-centre m-3">
                         <li>- {{mailing.message}}</li>
-                        <li>- {{mailing.start_time}}</li>
-                        <li>- {{mailing.end_time}}</li>
-                        <li>- {{mailing.status}}</li>
-                        <li>- {{mailing.recipients}}</li>
-
+                        <li>- {{mailing.start_time | date:'d.m.Y H:i'}}</li>
+                        <li>- {{mailing.end_time | date:'d.m.Y H:i'}}</li>
+                        {% for recipient in  mailing.recipients.all%}
+                        <li>- {{recipient}}</li>
+                        {% endfor %}
                     </ul>
-                    <button type="button" class="btn btn-lg btn-block btn-outline-primary">Направить рассылку</button>
+                    {% if messages %}
+                    {% for message in messages %}
+                    <div class="alert alert-danger">
+                        <p>{{ message }}</p>
+                    </div>
+                    {% endfor %}
+                    {% endif %}
+                    <form method="post" action="{% url 'mailings:send_mailings' pk=mailing.pk %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-lg btn-block btn-outline-primary">Направить рассылку
+                        </button>
+                    </form>
                     <a href="{% url 'mailings:update_mailing' mailing.pk %}" class="btn btn-lg btn-outline-primary">Редактировать</a>
                     <a href="{% url 'mailings:delete_mailing' mailing.pk %}" class="btn btn-lg btn-outline-danger">Удалить</a>
 

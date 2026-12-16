@@ -1,5 +1,7 @@
 from django.utils import timezone
 from django.core.mail import send_mail
+
+from config import settings
 from mailings.models import Mailing
 
 
@@ -23,20 +25,44 @@ class ServiceMailing:
         datetime_now = timezone.now()
 
         if not mailing.start_time < datetime_now < mailing.end_time:
-            return False, 'Недопустимое время отправки рассылки.'
+            return False, [], 'Недопустимое время отправки рассылки.'
 
-        failed_count = 0
-        for recipient in mailing.recipients.all():
+        message_about_send_error = []
+        recipients = list(mailing.recipients.all())
+
+        if len(recipients) == 0:
+            return False, [], f'В списке получателей отсутствуют клиенты.'
+
+        for recipient in recipients:
 
             try:
                 send_mail(
                     subject=mailing.message.topic_letter,
                     message=mailing.message.body_letter,
-                    from_email='example@example.ru',
+                    from_email=settings.DEFAULT_FROM_EMAIL,
                     recipient_list=[recipient.email],
                 )
                 print(f'Успешная отправка рассылки клиенту: {recipient.email}')
             except Exception as e:
-                print(f'ошибка отправки рассылки клиенту: {recipient.email}')
-                failed_count += 1
-        return True, f'Рассылка направлена успешно, количество неотправленных писем составляет {failed_count}'
+                print(f'Ошибка отправки рассылки клиенту: {recipient.email}')
+                message_about_send_error.append(f'Ошибка отправки рассылки клиенту: {recipient.email}')
+
+
+        if len(recipients) > 0 and len(message_about_send_error) == 0:
+            return True, message_about_send_error, (
+                f'Рассылка направлена успешно. Количество неотправленных писем составляет {len(message_about_send_error)}'
+            )
+
+        elif len(message_about_send_error) < len(recipients):
+            return True, message_about_send_error, (
+                f'Рассылка направлена частично успешно. Количество неотправленных писем составляет {len(message_about_send_error)}'
+            )
+
+        elif len(message_about_send_error) == len(recipients):
+            return False, message_about_send_error, (
+                f'Рассылка не направлена, количество неотправленных писем составляет {len(message_about_send_error)}'
+                )
+
+
+
+
