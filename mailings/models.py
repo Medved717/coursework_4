@@ -33,3 +33,29 @@ class Mailing(models.Model):
         verbose_name = 'Рассылка'
         verbose_name_plural = 'Рассылки'
         ordering = ('message', 'start_time',)
+
+
+class MailingAttempt(models.Model):
+
+    STATUS_SUCCESS = 'success'
+    STATUS_FAILED = 'failed'
+
+    STATUS_CHOICES = [
+        (STATUS_SUCCESS, 'Успешно'),
+        (STATUS_FAILED, 'Не успешно')
+    ]
+
+    attempt_time = models.DateTimeField(verbose_name='Дата и время отправки', blanck=True, null=True)
+    status = models.CharField(max_length=7, verbose_name='Статус отправки', blanck=True, null=True)
+    server_response = models.CharField(verbose_name='Ответ почтового сервера', blanck=True, null=True)
+    mailing = models.ForeignKey(Mailing, on_delete=models.SET_NULL, verbose_name='Объект рассылки')
+
+
+    def __str__(self):
+        return f'Рассылка от {self.status} со статусом {self.status}'
+
+
+    class Meta:
+        verbose_name = 'Состояние рассылки'
+        verbose_name_plural = 'Состояния рассылок'
+        ordering = ('attempt_time',)
