@@ -45,14 +45,14 @@ class MailingAttempt(models.Model):
         (STATUS_FAILED, 'Не успешно')
     ]
 
-    attempt_time = models.DateTimeField(verbose_name='Дата и время отправки', blanck=True, null=True)
-    status = models.CharField(max_length=7, verbose_name='Статус отправки', blanck=True, null=True)
-    server_response = models.CharField(verbose_name='Ответ почтового сервера', blanck=True, null=True)
-    mailing = models.ForeignKey(Mailing, on_delete=models.SET_NULL, verbose_name='Объект рассылки')
+    attempt_time = models.DateTimeField(verbose_name='Дата и время отправки', blank=True, null=True, auto_now_add=True)
+    status = models.CharField(max_length=7, choices=STATUS_CHOICES, verbose_name='Статус отправки')
+    server_response = models.TextField(verbose_name='Ответ почтового сервера', blank=True, null=True)
+    mailing = models.ForeignKey(Mailing, on_delete=models.SET_NULL, verbose_name='Объект рассылки', null=True, blank=True)
 
 
     def __str__(self):
-        return f'Рассылка от {self.status} со статусом {self.status}'
+        return f'Рассылка от {self.attempt_time} со статусом {self.status}'
 
 
     class Meta:
