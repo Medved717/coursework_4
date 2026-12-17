@@ -116,3 +116,7 @@ MAILERS = {
 DEFAULT_FROM_EMAIL = os.getenv("EMAIL_HOST_USER")
 
 AUTH_USER_MODEL = 'users.User'
+
+LOGIN_REDIRECT_URL = 'mailings:main_page'
+
+LOGOUT_REDIRECT_URL = 'mailings:main_page'
