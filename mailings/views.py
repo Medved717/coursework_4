@@ -1,5 +1,8 @@
+from django.utils import timezone
+
+from clients.models import NewsletterRecipient
 from .services import ServiceMailing
-from django.views.generic import ListView, DetailView, UpdateView, CreateView, DeleteView
+from django.views.generic import ListView, DetailView, UpdateView, CreateView, DeleteView, TemplateView
 from django.urls import reverse_lazy
 from mailings.forms import MailingForm
 from mailings.models import Mailing
@@ -12,7 +15,7 @@ class MailingsCreateView(CreateView):
     template_name = 'mailings/form_mailing.html'
     form_class = MailingForm
     context_object_name = 'mailing'
-    success_url = reverse_lazy('mailings:list_mailings')
+    success_url = reverse_lazy('mailings:main_page')
 
 
 class MailingsListView(ListView):
@@ -72,3 +75,16 @@ class SendMailingsView(views.View):
         else:
             messages.error(request, message)
         return redirect('mailings:detail_mailing', pk=mailing.pk)
+
+
+class MainTemplateView(TemplateView):
+    template_name = 'mailings/main_page.html'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+
+        datetime_now = timezone.now()
+        context['recipients_count'] = NewsletterRecipient.objects.count()
+        context['mailings_count'] = Mailing.objects.count()
+        context['mailings'] = Mailing.objects.filter(start_time__lt=datetime_now, end_time__gt=datetime_now)
+        return context

@@ -11,4 +11,5 @@ urlpatterns = [
     path('detail_mailing/<int:pk>/', views.MailingsDetailView.as_view(), name='detail_mailing'),
     path('delete_mailing/<int:pk>/', views.MailingsDeleteView.as_view(), name='delete_mailing'),
     path('send_mailings/<int:pk>/', views.SendMailingsView.as_view(), name='send_mailings'),
+    path('main_page/', views.MainTemplateView.as_view(), name='main_page'),
 ]

@@ -2,12 +2,12 @@
     <div class="d-flex flex-column flex-md-row align-items-center p-3 px-md-4 mb-3 bg-white border-bottom box-shadow">
         <h5 class="my-0 mr-md-auto font-weight-normal">Навигация по сайту</h5>
         <nav class="ms-5">
+            <a class="p-2 btn btn-outline-primary" href="{% url 'mailings:main_page' %}">Главная</a>
             <a class="p-2 btn btn-outline-primary" href="{% url 'clients:create_client' %}">Создать клиента</a>
             <a class="p-2 btn btn-outline-primary" href="{% url 'messages_clients:create_message' %}">Создать сообщение</a>
             <a class="p-2 btn btn-outline-primary" href="{% url 'mailings:create_mailing' %}">Создать рассылку</a>
                 {% csrf_token %}
                 <button type='submit' class="p-2 btn btn-outline-primary">Выход</button>
-            </form>
         </nav>
     </div>
 </header>
