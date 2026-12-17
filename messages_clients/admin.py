@@ -1,3 +1,10 @@
 from django.contrib import admin
 
-# Register your models here.
+from messages_clients.models import Message
+
+
+@admin.register(Message)
+class MessageAdmin(admin.ModelAdmin):
+    list_display = ('topic_letter', 'body_letter')
+    search_fields = ('topic_letter', 'body_letter')
+

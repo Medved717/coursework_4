@@ -4,7 +4,7 @@ from django.contrib.auth.models import AbstractUser
 
 class User(AbstractUser):
     email = models.EmailField(max_length=254, verbose_name='Адрес электронной почты', help_text='Введите адрес электронной почты', unique=True)
-    avatar = models.ImageField(upload_to='users/media/avatars/', verbose_name='Аватар', help_text='Добавьте аватар')
+    avatar = models.ImageField(upload_to='users/media/avatars/', verbose_name='Аватар', help_text='Добавьте аватар', blank=True, null=True)
     username = None
 
     USERNAME_FIELD = 'email'
