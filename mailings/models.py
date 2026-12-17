@@ -45,7 +45,7 @@ class MailingAttempt(models.Model):
         (STATUS_FAILED, 'Не успешно')
     ]
 
-    attempt_time = models.DateTimeField(verbose_name='Дата и время отправки', blank=True, null=True, auto_now_add=True)
+    attempt_time = models.DateTimeField(verbose_name='Дата и время отправки', blank=True, null=True)
     status = models.CharField(max_length=7, choices=STATUS_CHOICES, verbose_name='Статус отправки')
     server_response = models.TextField(verbose_name='Ответ почтового сервера', blank=True, null=True)
     mailing = models.ForeignKey(Mailing, on_delete=models.SET_NULL, verbose_name='Объект рассылки', null=True, blank=True)

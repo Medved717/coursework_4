@@ -2,7 +2,7 @@ from django.utils import timezone
 from django.core.mail import send_mail
 
 from config import settings
-from mailings.models import Mailing
+from mailings.models import Mailing, MailingAttempt
 
 
 class ServiceMailing:
@@ -42,8 +42,24 @@ class ServiceMailing:
                     from_email=settings.DEFAULT_FROM_EMAIL,
                     recipient_list=[recipient.email],
                 )
+
+                MailingAttempt.objects.create(
+                    attempt_time = datetime_now,
+                    status = MailingAttempt.STATUS_SUCCESS,
+                    server_response = 'Ok',
+                    mailing = mailing
+
+                )
                 print(f'Успешная отправка рассылки клиенту: {recipient.email}')
             except Exception as e:
+
+                MailingAttempt.objects.create(
+                    attempt_time = datetime_now,
+                    status = MailingAttempt.STATUS_FAILED,
+                    server_response = str(e),
+                    mailing = mailing
+                )
+
                 print(f'Ошибка отправки рассылки клиенту: {recipient.email}')
                 message_about_send_error.append(f'Ошибка отправки рассылки клиенту: {recipient.email}')
 
@@ -62,7 +78,5 @@ class ServiceMailing:
             return False, message_about_send_error, (
                 f'Рассылка не направлена, количество неотправленных писем составляет {len(message_about_send_error)}'
                 )
-
-
 
 
