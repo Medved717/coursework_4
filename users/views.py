@@ -12,10 +12,9 @@ from users.models import User
 from django.urls import reverse_lazy
 
 
-
 class RegisterView(CreateView):
     model = User
-    form_class =FormRegister
+    form_class = FormRegister
     template_name = 'users/register_user.html'
     success_url = reverse_lazy('mailings:main_page')
 
@@ -53,15 +52,14 @@ class EmailVerificationView(View):
     def get(self, request, token):
         user = get_object_or_404(User, token=token)
         form = SetPasswordForm(user=user)
-        if user:
-            return render(request, 'users/amend_password_result.html', {'form': form, 'token': token})
+        return render(request, 'users/amend_password_result.html', {'form': form, 'token': token})
 
     def post(self, request, token):
         user = get_object_or_404(User, token=token)
-        password = request.POST.get('password')
-        user.set_password(password)
-        user.save(update_fields=['password'])
-        return redirect('users:login')
-
-
-
+        form = SetPasswordForm(user=user, data=request.POST)
+        if form.is_valid():
+            form.save()
+            user.token = None
+            user.save(update_fields=['token'])
+            return redirect('users:login')
+        return render(request, 'users/amend_password_result.html', {'form': form, 'token': token})
