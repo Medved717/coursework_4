@@ -17,7 +17,7 @@
                     <ul class="list-unstyled mt-3 mb-4 text-centre m-3">
                         <li>- {{mailing.message}}</li>
                         <li>- {{mailing.start_time | date:'d.m.Y H:i'}}</li>
-                        <li>- {{mailing.end_time | date:'d.m.Y H:i'}}</li>
+                        <li>- {{mailing.end_time | date:'d.m.Y H:i'}}</li>z
                         {% for recipient in  mailing.recipients.all%}
                         <li>- {{recipient}}</li>
                         {% endfor %}
