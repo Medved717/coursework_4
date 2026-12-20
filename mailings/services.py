@@ -80,3 +80,8 @@ class ServiceMailing:
                 )
 
 
+    @staticmethod
+    def off_mailing(mailing):
+        mailing.status = Mailing.STATUS_COMPLETED
+        mailing.save()
+        return f'Рассылка переведена в завершенную стадию.'

@@ -1,8 +1,9 @@
 from django.contrib.auth.forms import SetPasswordForm
+from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 from django.core.mail import send_mail
 from django.shortcuts import redirect, render, get_object_or_404
 from django.views import View
-from django.views.generic import CreateView
+from django.views.generic import CreateView, ListView
 from django.contrib.auth.views import LoginView, LogoutView
 import secrets
 
@@ -63,3 +64,26 @@ class EmailVerificationView(View):
             user.save(update_fields=['token'])
             return redirect('users:login')
         return render(request, 'users/amend_password_result.html', {'form': form, 'token': token})
+
+
+class UserListView(LoginRequiredMixin, PermissionRequiredMixin, ListView):
+    model = User
+    template_name = 'users/list_users.html'
+    context_object_name = 'users'
+    permission_required = 'users.view_user'
+
+
+    def get_queryset(self):
+        return User.objects.filter(is_superuser=False, is_active=True)
+
+
+class BlockUserView(LoginRequiredMixin, PermissionRequiredMixin, View):
+    permission_required = 'users.block_user'
+
+    def post(self, request, pk, *args, **kwargs):
+        user = User.objects.get(pk=pk)
+        user.is_active = False
+        user.save()
+        return redirect('users:list_users')
+
+

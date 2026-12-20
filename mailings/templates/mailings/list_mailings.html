@@ -24,6 +24,14 @@
                         {% empty %}
                         <li>- Получателей нет</li>
                         {% endfor %}
+                        {% if perms.users.block_user %}
+                        <form method="post" action="{% url 'users:block_mailing' pk=mailing.pk %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-lg btn-block btn-outline-primary">Завершение
+                                рассылки
+                            </button>
+                        </form>
+                        {% endif %}
                     </ul>
                     <button type="button" class="btn btn-lg btn-block btn-outline-primary">Направить рассылку</button>
                     <a href="{% url 'mailings:detail_mailing' mailing.pk %}" class="btn btn-lg btn-outline-primary">Подробнее</a>

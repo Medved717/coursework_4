@@ -36,6 +36,9 @@ class Mailing(models.Model):
         verbose_name = 'Рассылка'
         verbose_name_plural = 'Рассылки'
         ordering = ('message', 'start_time',)
+        permissions = [
+            ('block_mailing', 'block_mailing'),
+        ]
 
 
 class MailingAttempt(models.Model):

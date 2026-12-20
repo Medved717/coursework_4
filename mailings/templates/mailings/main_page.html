@@ -5,6 +5,9 @@
     <h1 class="display-4">Продвижение рекламы продукта</h1>
     <p class="lead">Рассылки с рекламой нашего продукта позволяют нам продвигать товар с большим успехом.</p>
 </div>
+
+{% if perms.mailings.view_mailing %}
+
 <div class="text-success">
     <hr class="border border-primary border-3 opacity-75">
 </div>
@@ -65,6 +68,6 @@
 <div class="text-success">
     <hr class="border border-primary border-3 opacity-75">
 </div>
-
+{% endif %}
 
 {% endblock %}
