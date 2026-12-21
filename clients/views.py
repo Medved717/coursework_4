@@ -1,9 +1,13 @@
 from django.contrib.auth.mixins import PermissionRequiredMixin, LoginRequiredMixin
 from django.views.generic import ListView, DetailView, UpdateView, CreateView, DeleteView
 from django.urls import reverse_lazy
-
 from clients.forms import ClientForm
 from clients.models import NewsletterRecipient
+from django.core.cache import cache
+
+
+def clients_cache_key(user):
+    return f'clients:list:{user.pk}'
 
 
 class ClientCreateView(LoginRequiredMixin, PermissionRequiredMixin, CreateView):
@@ -17,7 +21,9 @@ class ClientCreateView(LoginRequiredMixin, PermissionRequiredMixin, CreateView):
 
     def form_valid(self, form):
         form.instance.owner = self.request.user
-        return super().form_valid(form)
+        response = super().form_valid(form)
+        cache.delete(clients_cache_key(self.request.user))
+        return response
 
 
 class ClientListView(LoginRequiredMixin, PermissionRequiredMixin, ListView):
@@ -27,7 +33,11 @@ class ClientListView(LoginRequiredMixin, PermissionRequiredMixin, ListView):
     permission_required = 'clients.view_newsletterrecipient'
 
     def get_queryset(self):
-        return NewsletterRecipient.objects.filter(owner=self.request.user)
+        queryset = cache.get(clients_cache_key(self.request.user))
+        if queryset is None:
+            queryset = list(NewsletterRecipient.objects.filter(owner=self.request.user))
+            cache.set(clients_cache_key(self.request.user), queryset, 60 * 15)
+        return queryset
 
 
 class ClientUpdateView(LoginRequiredMixin, PermissionRequiredMixin, UpdateView):
@@ -43,6 +53,11 @@ class ClientUpdateView(LoginRequiredMixin, PermissionRequiredMixin, UpdateView):
 
     def get_queryset(self):
         return NewsletterRecipient.objects.filter(owner=self.request.user)
+
+    def form_valid(self, form):
+        response = super().form_valid(form)
+        cache.delete(clients_cache_key(self.request.user))
+        return response
 
 
 class ClientDetailView(LoginRequiredMixin, PermissionRequiredMixin, DetailView):
@@ -66,3 +81,9 @@ class ClientDeleteView(LoginRequiredMixin, PermissionRequiredMixin, DeleteView):
 
     def get_queryset(self):
         return NewsletterRecipient.objects.filter(owner=self.request.user)
+
+
+    def form_valid(self, form):
+        response = super().form_valid(form)
+        cache.delete(clients_cache_key(self.request.user))
+        return response

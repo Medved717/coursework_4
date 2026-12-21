@@ -122,3 +122,10 @@ LOGIN_URL = 'users:login'
 LOGIN_REDIRECT_URL = 'mailings:main_page'
 
 LOGOUT_REDIRECT_URL = 'mailings:main_page'
+
+CACHES = {
+    'default': {
+        'BACKEND': 'django.core.cache.backends.redis.RedisCache',
+        'LOCATION': 'redis://127.0.0.1:6379/1',
+    }
+}
