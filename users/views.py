@@ -6,7 +6,7 @@ from django.views import View
 from django.views.generic import CreateView, ListView
 from django.contrib.auth.views import LoginView, LogoutView
 import secrets
-
+from django.contrib.auth.models import Permission, Group
 from config import settings
 from users.forms import FormRegister, LoginForm
 from users.models import User
@@ -18,6 +18,12 @@ class RegisterView(CreateView):
     form_class = FormRegister
     template_name = 'users/register_user.html'
     success_url = reverse_lazy('mailings:main_page')
+
+    def form_valid(self, form):
+        response = super().form_valid(form)
+        users_group = Group.objects.get(name='Пользователи')
+        self.object.groups.add(users_group)
+        return response
 
 
 class UserLoginView(LoginView):
